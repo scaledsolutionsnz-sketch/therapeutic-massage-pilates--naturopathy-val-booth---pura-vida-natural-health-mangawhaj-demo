@@ -61,9 +61,20 @@ if('IntersectionObserver' in window&&!reduce){
   targets.forEach(function(el){el.classList.add('in');});
 }
 
-// Click-to-play Facebook videos (iframe only loads when tapped)
+// Click-to-play videos: the site's own files (data-src), or Facebook (data-video). Nothing loads until tapped.
 document.querySelectorAll('.video-cover').forEach(function(btn){
   btn.addEventListener('click',function(){
+    var src=btn.getAttribute('data-src');
+    if(src){
+      var v=document.createElement('video');
+      v.src=src;v.controls=true;v.autoplay=true;v.playsInline=true;
+      v.setAttribute('playsinline','');
+      v.poster=btn.getAttribute('data-poster')||'';
+      v.title=btn.getAttribute('data-title');
+      btn.replaceWith(v);
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      return;
+    }
     var f=document.createElement('iframe');
     f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(btn.getAttribute('data-video'))+'&show_text=false&width=560&autoplay=true';
     f.title=btn.getAttribute('data-title');
