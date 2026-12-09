@@ -127,6 +127,9 @@ section{padding:88px 0;position:relative}
 .svc.big h3{font-size:2.1rem}
 .svc.big .body p{color:#eceefa;font-size:1.05rem;max-width:420px}
 .svc.big .tag{background:var(--accent);color:var(--ink)}
+.svc .body p.svc-inc{margin-top:14px;font-weight:700}
+.svc-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.svc-list li{font-size:.9rem;font-weight:600;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff}
 .svc.accent{grid-column:span 2;background:var(--green);color:#fff;border:0;justify-content:center}
 .svc.accent .body{padding:30px}
 .svc.accent .body p{color:#d9dbef}
